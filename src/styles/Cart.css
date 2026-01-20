@@ -1,0 +1,267 @@
+/* --- Global Styles & Container --- */
+.cart-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+.cart-header-main h1 {
+  text-align: center;
+  font-size: 32px;
+  letter-spacing: 3px;
+  margin-bottom: 50px;
+  font-weight: 400;
+  color: black;
+}
+
+/* --- Table Header --- */
+.cart-table-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 1.5px;
+}
+
+/* --- Cart Items --- */
+.cart-item-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  padding: 25px 0;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+  color: black;
+}
+
+.cart-img {
+  width: 100px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* --- Quantity Selector --- */
+.qty-selector-outline {
+  display: flex;
+  border: 1px solid #999;
+  width: fit-content;
+  margin: 0 auto 8px;
+  background: #fff;
+  color: black;
+}
+
+.qty-selector-outline button, 
+.qty-selector-outline span {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+.qty-selector-outline button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: black;
+}
+
+.qty-selector-outline span {
+  border-left: 1px solid #999;
+  border-right: 1px solid #999;
+  min-width: 40px;
+  text-align: center;
+  color: black;
+}
+
+.remove-link {
+  background: none;
+  border: none;
+  text-decoration: underline;
+  font-size: 13px;
+  color: #db1d1d;
+  cursor: pointer;
+  display: block;
+  margin: 0 auto;
+}
+
+/* --- Footer Section Grid --- */
+.cart-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 40px;
+  color: black;
+}
+
+.cart-note-section textarea {
+  width: 100%;
+  height: 100px;
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 14px;
+  background-color: white;
+  color: black;
+}
+
+/* --- Offers & Discounts --- */
+.offers-dropdown {
+  border: 1px solid #f0f0f0;
+  padding: 12px;
+  margin-bottom: 15px;
+  background: #fafafa;
+  color: black;
+}
+
+.offers-header {
+  display: flex;
+  justify-content: space-between;
+  color: #A63F24;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.discount-input-container {
+  display: flex;
+  height: 45px;
+  margin-bottom: 20px;
+  background-color: white;
+}
+
+.discount-input-container input {
+  flex: 1;
+  border: 1px solid #ccc;
+  padding: 0 15px;
+  border-right: none;
+  background-color: white;
+  color: black;
+}
+
+.apply-btn {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #A63F24;
+  padding: 0 25px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* --- Totals & Checkout --- */
+.total-amount {
+  font-size: 20px;
+  font-weight: 600;
+  margin-left: 15px;
+  color: black;
+}
+
+.discount-row {
+  color: #A63F24;
+  margin-bottom: 5px;
+}
+
+.checkout-btn-large {
+  background-color: #A63F24;
+  color: white;
+  width: 100%;
+  padding: 15px;
+  border: none;
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.checkout-btn-large:hover {
+  background-color: #8a331d;
+}
+
+/* --- Helpers --- */
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.offer-item {
+  padding: 8px 12px;
+  border-bottom: 1px dashed #eee;
+}
+.shipping-note {
+  font-size: 12px;
+  color: #666;
+  margin: 8px 0;
+  letter-spacing: 0.5px;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* ------------------------------------------------ */
+/* --- MOBILE RESPONSIVE STYLES (Added Below) --- */
+/* ------------------------------------------------ */
+
+@media (max-width: 768px) {
+  .cart-page-container {
+    padding: 20px 15px;
+  }
+
+  .cart-header-main h1 {
+    font-size: 26px;
+    margin-bottom: 30px;
+  }
+
+  /* Hide the desktop table header */
+  .cart-table-header {
+    display: none;
+  }
+
+  /* Stack item rows vertically */
+  .cart-item-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 30px 0;
+    text-align: center;
+  }
+
+  /* Center the product image and details */
+  .cart-item-row > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cart-img {
+    width: 120px;
+    height: 150px;
+    margin-bottom: 10px;
+  }
+
+  /* Force quantity and price to center */
+  .text-right, .text-center {
+    text-align: center;
+  }
+
+  /* Stack the note section and the total section */
+  .cart-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 30px;
+  }
+
+  .qty-selector-outline {
+    margin: 10px auto;
+  }
+
+  /* Adjust spacing for checkout details */
+  .total-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkout-btn-large {
+    padding: 18px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,208 @@
+/* =========================================
+   HERO BANNER
+   ========================================= */
+.hero-header {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.hero-banner {
+  background: var(--bg-black, #000);
+  color: #fff;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-align: center;
+}
+
+.breadcrumb {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: 32px;
+  letter-spacing: 5px;
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   CONTROLS BAR
+   ========================================= */
+.controls-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+}
+
+/* View Toggle Buttons */
+.view-toggle {
+  display: flex;
+  gap: 20px;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s ease;
+  padding: 5px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.toggle-btn.active {
+  color: var(--brand-red, #a32a1d);
+  border-bottom: 2px solid var(--brand-red, #a32a1d);
+}
+
+.view-text {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Sort Dropdown */
+.sort-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.sort-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.select-wrapper {
+  position: relative;
+  border-bottom: 1px solid #000;
+}
+
+.sort-select {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  padding: 5px 25px 5px 5px;
+  cursor: pointer;
+  font-family: inherit;
+  text-transform: uppercase;
+}
+
+.sort-dropdown .arrow {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* =========================================
+   GRID VS LIST LOGIC (Apply to product container)
+   ========================================= */
+
+/* Desktop Grid (3 columns) */
+.product-grid.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Desktop List (1 column) */
+.product-grid.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.product-grid.list .product-card {
+  display: flex;
+  flex-direction: row; /* Image left, Info right */
+  align-items: center;
+  gap: 40px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}
+
+.product-grid.list .image-container {
+  width: 200px; /* Smaller image in list view */
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+@media (max-width: 768px) {
+  .controls-container {
+    padding: 15px 20px;
+    flex-direction: row; /* Keep them side-by-side on mobile */
+  }
+
+  .view-text {
+    display: none; /* Hide 'Grid/List' text, show only icons */
+  }
+
+  .hero-title {
+    font-size: 24px;
+    letter-spacing: 3px;
+  }
+
+  /* Mobile Grid (2 columns) */
+  .product-grid.grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  /* Mobile List */
+  .product-grid.list .product-card {
+    gap: 15px;
+  }
+  
+  .product-grid.list .image-container {
+    width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Very small screens: Grid becomes 1 column unless requested otherwise */
+  .product-grid.grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* When currentView is 'grid' */
+.product-grid.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* When currentView is 'list' */
+.product-grid.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-grid.list .product-card {
+  display: flex; /* Makes image and text horizontal */
+  flex-direction: row;
+  gap: 20px;
+}

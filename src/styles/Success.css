@@ -1,0 +1,90 @@
+.success-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fcfcfc;
+  padding: 20px;
+}
+
+.success-card {
+  background: white;
+  padding: 40px;
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  border: 1px solid #eee;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: #b13a23; /* Your Brand Color */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.check-mark {
+  color: white;
+  font-size: 40px;
+  transform: scaleX(-1) rotate(-35deg); /* Simple checkmark using "L" */
+  font-family: sans-serif;
+  margin-bottom: 10px;
+  margin-right: 5px;
+}
+
+.success-title {
+  font-size: 28px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.order-info-box {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 30px 0;
+  text-align: left;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.status-pill {
+  color: #b13a23;
+  font-weight: 600;
+}
+
+.success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.continue-btn {
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  padding: 15px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.track-btn {
+  background: transparent;
+  color: #1a1a1a;
+  border: 1px solid #1a1a1a;
+  padding: 15px;
+  cursor: pointer;
+}

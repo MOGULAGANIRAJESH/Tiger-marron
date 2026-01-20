@@ -1,0 +1,211 @@
+.pm-container {
+  max-width: 400px;
+  margin: 20px auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.pm-header {
+  background: #f8f9fa;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.header-info {
+  display: flex;
+  flex-direction: column;
+  margin-left: 15px;
+}
+
+.brand { font-weight: bold; font-size: 14px; }
+.amount { color: #a32a1d; font-weight: bold; }
+
+.pm-body { padding: 20px; }
+
+.section-label {
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.pm-row {
+  padding: 15px;
+  border: 1px solid #eee;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.pm-row:hover { background: #fdfdfd; border-color: #a32a1d; }
+
+.icon { margin-right: 12px; }
+
+/* List items for Bank/Wallet */
+.list-item {
+  padding: 12px;
+  border-bottom: 1px solid #f5f5f5;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.list-item.active {
+  color: #a32a1d;
+  font-weight: 600;
+  background: #fffafa;
+}
+
+/* Card Inputs */
+.full-input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.row-inputs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.row-inputs input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 15px;
+  background: #a32a1d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.main-btn:disabled { background: #ccc; }
+
+.qr-box {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 15px;
+  position: relative;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blur { filter: blur(4px); }
+.full-screen-payment-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Center the PaymentFlow component */
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.payment-modal-wrapper {
+  width: 100%;
+  max-width: 450px; /* Constraints for desktop */
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+/* Container for the form fields */
+.pm-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #707070;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+}
+
+/* Full width inputs (Card Number & Name) */
+.full-input, 
+.pm-body input {
+  width: 100%;
+  padding: 14px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+.pm-body input:focus {
+  border-color: #a32a1d; /* Tiger Marrón Brand Color */
+}
+
+/* Row for Expiry and CVV */
+.row-inputs {
+  display: flex;
+  gap: 12px; /* Space between MM/YY and CVV */
+}
+
+.row-inputs input {
+  flex: 1; /* Both inputs take equal width */
+  width: 50%;
+}
+
+/* The Pay Button */
+.main-btn {
+  margin-top: 10px;
+  background-color: #a32a1d; /* Brand Maroon */
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.main-btn:hover {
+  background-color: #822117;
+}
+
+.main-btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Optional: Add a card icon inside the Card Number field */
+.full-input[placeholder="Card Number"] {
+  background-image: url('https://img.icons8.com/color/32/visa.png');
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 24px;
+}
