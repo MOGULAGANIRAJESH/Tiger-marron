@@ -1825,3 +1825,66 @@ body {
   letter-spacing: 1px;
   cursor: pointer;
 }
+/* Layout Wrapper */
+.details-page {
+  display: flex;
+  gap: 40px;
+  padding: 20px 0;
+}
+
+/* Image Column */
+.details-image {
+  flex: 1;
+  max-width: 500px;
+}
+
+.main-image-container {
+  width: 100%;
+  margin-bottom: 15px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.main-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* DECREASED SIZE THUMBNAILS */
+.thumbnail-row {
+  display: flex;
+  gap: 8px; /* Reduced gap */
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.thumbnail-row::-webkit-scrollbar {
+  height: 3px;
+}
+
+.thumbnail-row::-webkit-scrollbar-thumb {
+  background: #eee;
+}
+
+.thumb {
+  width: 55px;  /* Decreased size */
+  height: 55px; /* Decreased size */
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1px solid transparent; /* Thinner border */
+  border-radius: 4px;
+  object-fit: cover;
+  transition: all 0.2s;
+}
+
+.thumb:hover {
+  border-color: #ccc;
+}
+
+.thumb.active {
+  border-color: #000;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}

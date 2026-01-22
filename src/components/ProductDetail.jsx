@@ -1,15 +1,28 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const ProductDetail = ({ product, onBack, onAddToCart }) => {
   const navigate = useNavigate();
+  
+  // --- STATE MANAGEMENT ---
   const [qty, setQty] = useState(1);
   const [personalization, setPersonalization] = useState('No');
   const [activeTab, setActiveTab] = useState('description');
   const [showForm, setShowForm] = useState(false);
   const [rating, setRating] = useState(0);
   const [uploadedFiles, setUploadedFiles] = useState([]);
+  
+  // Gallery State: Uses product.image or product.img as fallback
+  const [activeImage, setActiveImage] = useState(product?.image || product?.img);
+  
   const fileInputRef = useRef(null);
+
+  // Sync active image if the product object changes
+  useEffect(() => {
+    if (product) {
+      setActiveImage(product.image || product.img);
+    }
+  }, [product]);
 
   const tabs = [
     { id: 'description', title: 'Description' },
@@ -17,9 +30,10 @@ const ProductDetail = ({ product, onBack, onAddToCart }) => {
     { id: 'returns', title: 'Returns' }
   ];
 
-  // Helper to clean price strings (e.g., "₹ 5,400" -> 5400)
+  // --- HANDLERS ---
   const parsePrice = (priceStr) => {
-    return parseFloat(priceStr.replace(/[^0-9.-]+/g, ""));
+    if (!priceStr) return 0;
+    return parseFloat(priceStr.toString().replace(/[^0-9.-]+/g, ""));
   };
 
   const handleFileChange = (event) => {
@@ -76,10 +90,24 @@ const ProductDetail = ({ product, onBack, onAddToCart }) => {
     <div className="product-detail-view">
       <button className="back-to-shop" onClick={onBack}>← BACK TO COLLECTION</button>
 
-      <div className="detail-grid">
-        {/* LEFT COLUMN: IMAGE */}
-        <div className="detail-gallery">
-          <img src={product.img} alt={product.title} className="featured-image" />
+      <div className="details-page">
+        {/* LEFT IMAGE SECTION */}
+        <div className="details-image">
+          <div className="main-image-container">
+            <img src={activeImage} alt={product.title} className="main-img" />
+          </div>
+
+          <div className="thumbnail-row">
+            {[product.image || product.img, ...(product.images || [])].map((img, index) => (
+              <img
+                key={index}
+                src={img}
+                alt={`View ${index}`}
+                className={`thumb ${activeImage === img ? "active" : ""}`}
+                onClick={() => setActiveImage(img)}
+              />
+            ))}
+          </div>
         </div>
 
         {/* RIGHT COLUMN: INFO */}
@@ -103,7 +131,7 @@ const ProductDetail = ({ product, onBack, onAddToCart }) => {
           <div className="color-section">
             <p>Color: <strong>{product.color || 'Beige'}</strong></p>
             <div className="color-swatch-container">
-               <div className="color-swatch beige active"></div>
+              <div className="color-swatch beige active"></div>
             </div>
           </div>
 
@@ -150,9 +178,9 @@ const ProductDetail = ({ product, onBack, onAddToCart }) => {
               ))}
             </div>
           </div>
-<button className="add-cart-btn" onClick={handleAddToCart}>ADD TO CART</button>
+
+          <button className="add-cart-btn" onClick={handleAddToCart}>ADD TO CART</button>
           <div className="purchase-actions">
-            
             <button className="buy-now-btn" onClick={handleBuyItNow}>BUY IT NOW</button>
           </div>
 
